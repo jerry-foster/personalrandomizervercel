@@ -320,6 +320,125 @@
   -webkit-box-orient: vertical;
 }
 
+/* Draw Mode Section */
+.draw-mode-section {
+  margin-bottom: 30px;
+}
+
+.draw-controls {
+  background: #f7fafc;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.draw-controls h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.draw-description {
+  color: #4a5568;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.draw-input-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.draw-quantity-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.draw-quantity-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* Drawn Cards Section */
+.drawn-cards-section {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(72, 187, 120, 0.3);
+}
+
+.drawn-cards-title {
+  color: white;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.drawn-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.drawn-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.drawn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.drawn-card-image-container {
+  width: 100%;
+  text-align: center;
+}
+
+.drawn-card-image {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.drawn-card-name {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #666;
+  word-break: break-word;
+}
+
+.drawn-card-text {
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+}
+
+.drawn-card-text p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
 /* Selection Controls */
 .selection-controls {
   background: #f7fafc;
@@ -553,5 +672,17 @@
 
   .selected-cards-container {
     gap: 10px;
+  }
+
+  .draw-input-group {
+    flex-direction: column;
+  }
+
+  .draw-quantity-input {
+    width: 100%;
+  }
+
+  .drawn-cards-container {
+    grid-template-columns: 1fr;
   }
 }

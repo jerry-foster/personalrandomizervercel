@@ -23,6 +23,9 @@ function App() {
   const [isShuffling, setIsShuffling] = useState(false)
   const [selectedCards, setSelectedCards] = useState(new Set())
   const [shuffledOrder, setShuffledOrder] = useState([])
+  const [mode, setMode] = useState('select') // 'select' or 'draw'
+  const [drawQuantity, setDrawQuantity] = useState('')
+  const [drawnCards, setDrawnCards] = useState([])
 
   // Load cards when workspace changes
   useEffect(() => {
@@ -41,6 +44,8 @@ function App() {
       // Clear selection when switching workspaces
       setSelectedCards(new Set())
       setShuffledOrder([])
+      setDrawnCards([])
+      setDrawQuantity('')
     }
   }, [currentWorkspace])
 
@@ -177,6 +182,42 @@ function App() {
     setIsShuffling(false)
   }
 
+  // Draw random cards
+  const drawCards = async () => {
+    const quantity = parseInt(drawQuantity, 10)
+
+    if (isNaN(quantity) || quantity < 1) {
+      alert('Please enter a valid number of cards to draw!')
+      return
+    }
+
+    if (quantity > cards.length) {
+      alert(`You only have ${cards.length} cards in your deck!`)
+      return
+    }
+
+    setIsShuffling(true)
+    setDrawnCards([])
+
+    // Shuffle all cards 7 times
+    let allCardIds = cards.map(card => card.id)
+
+    for (let i = 0; i < 7; i++) {
+      await new Promise(resolve => setTimeout(resolve, 200))
+      const shuffled = [...allCardIds]
+      for (let j = shuffled.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1))
+        ;[shuffled[j], shuffled[k]] = [shuffled[k], shuffled[j]]
+      }
+      allCardIds = shuffled
+    }
+
+    // Take the first 'quantity' cards
+    const drawn = allCardIds.slice(0, quantity)
+    setDrawnCards(drawn)
+    setIsShuffling(false)
+  }
+
   // Clear all cards
   const clearAll = () => {
     if (cards.length > 0 && window.confirm('⚠️ WARNING: This will permanently delete ALL cards from your deck and local storage.\n\nThis action cannot be undone. Are you sure you want to continue?')) {
@@ -257,13 +298,33 @@ function App() {
           <div className="section-header">
             <h2>Your Deck (<span className="card-count">{cards.length}</span> cards)</h2>
             <div className="action-buttons">
-              <button
-                onClick={shuffleDeck}
-                className="button shuffle-btn"
-                disabled={isShuffling || selectedCards.size < 2}
-              >
-                {isShuffling ? '🔄 Shuffling...' : `🔀 Shuffle Selected (${selectedCards.size}) 7x`}
-              </button>
+              {mode === 'select' ? (
+                <>
+                  <button
+                    onClick={shuffleDeck}
+                    className="button shuffle-btn"
+                    disabled={isShuffling || selectedCards.size < 2}
+                  >
+                    {isShuffling ? '🔄 Shuffling...' : `🔀 Shuffle Selected (${selectedCards.size}) 7x`}
+                  </button>
+                  <button
+                    onClick={() => setMode('draw')}
+                    className="button secondary-btn"
+                    disabled={cards.length === 0}
+                  >
+                    🎲 Switch to Draw Mode
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setMode('select')}
+                    className="button secondary-btn"
+                  >
+                    ← Back to Select Mode
+                  </button>
+                </>
+              )}
               <button
                 onClick={clearAll}
                 className="button danger-btn"
@@ -275,8 +336,69 @@ function App() {
             </div>
           </div>
 
-          {/* Selected Cards Deck Area */}
-          {selectedCards.size > 0 && (
+          {/* Draw Mode Section */}
+          {mode === 'draw' && (
+            <div className="draw-mode-section">
+              <div className="draw-controls">
+                <h3>Draw Random Cards</h3>
+                <p className="draw-description">
+                  Enter the number of cards you want to draw. The deck will be shuffled 7 times and then the specified quantity will be drawn.
+                </p>
+                <div className="draw-input-group">
+                  <input
+                    type="number"
+                    min="1"
+                    max={cards.length}
+                    value={drawQuantity}
+                    onChange={(e) => setDrawQuantity(e.target.value)}
+                    placeholder={`Enter quantity (1-${cards.length})`}
+                    className="draw-quantity-input"
+                  />
+                  <button
+                    onClick={drawCards}
+                    className="button shuffle-btn"
+                    disabled={isShuffling || !drawQuantity}
+                  >
+                    {isShuffling ? '🔄 Drawing...' : '🎲 Draw Cards'}
+                  </button>
+                </div>
+              </div>
+
+              {drawnCards.length > 0 && (
+                <div className="drawn-cards-section">
+                  <h3 className="drawn-cards-title">Drawn Cards ({drawnCards.length})</h3>
+                  <div className="drawn-cards-container">
+                    {drawnCards.map((cardId) => {
+                      const card = cards.find(c => c.id === cardId)
+                      if (!card) return null
+
+                      return (
+                        <div key={card.id} className="drawn-card">
+                          {card.type === 'image' ? (
+                            <div className="drawn-card-image-container">
+                              <img
+                                src={card.content}
+                                alt={card.name || 'Card image'}
+                                className="drawn-card-image"
+                              />
+                              <p className="drawn-card-name">{card.name}</p>
+                            </div>
+                          ) : (
+                            <div className="drawn-card-text">
+                              <p>{card.content}</p>
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Selected Cards Deck Area (Select Mode Only) */}
+          {mode === 'select' && selectedCards.size > 0 && (
             <div className="selected-deck-section">
               <h3 className="selected-deck-title">Selected Cards to Shuffle ({selectedCards.size})</h3>
               <div className="selected-cards-container">
@@ -317,7 +439,7 @@ function App() {
             </div>
           )}
 
-          {cards.length > 0 && (
+          {mode === 'select' && cards.length > 0 && (
             <div className="selection-controls">
               <p className="selection-info">
                 {selectedCards.size > 0
@@ -339,6 +461,7 @@ function App() {
             </div>
           )}
 
+          {mode === 'select' && (
           <div className="cards-grid">
             {cards.length === 0 ? (
               <p className="empty-message">No cards yet. Add images or text to get started!</p>
@@ -382,6 +505,7 @@ function App() {
               ))
             )}
           </div>
+          )}
         </section>
       </main>
 
