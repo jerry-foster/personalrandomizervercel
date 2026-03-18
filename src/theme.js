@@ -21,6 +21,10 @@ const getTheme = (mode) => {
         light: '#fc8181',
         dark: '#e53e3e',
       },
+      background: {
+        default: isDark ? '#121212' : '#f5f5f5',
+        paper: isDark ? '#1e1e1e' : '#ffffff',
+      },
     },
     typography: {
       fontFamily: 'inherit',
