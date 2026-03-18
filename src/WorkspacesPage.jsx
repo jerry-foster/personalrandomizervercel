@@ -43,31 +43,12 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
         name: 'Blackstone Fortress',
         createdAt: new Date().toISOString(),
         lastUpdated: new Date().toISOString(),
-        cardCount: 16
+        cardCount: 0
       }
 
-      const defaultCards = [
-        {id: 1772929677134.381, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…/9Crnwf8AvKMZfEfp1+zj/wAifZ/9e8f8jXptelL4iT//2Q==', name: 'amallyn.jpg'},
-        {id: 1772929677134.7349, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…0+yhEcNvEgwqIo4VQBgAV0Z9VqVs1qSm7u5GSxjTy2Cij/9k=', name: 'aradia.jpg'},
-        {id: 1772929677134.5142, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…5dn6XeF/DuieFtDt/DuieFdDt/DugadHa2dmnlW8ES4VFH+c/WigxP/9k=', name: 'daedalosus.jpg'},
-        {id: 1772929677134.2366, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…ouhfB/R7fQ9HtbOOSFpJI7W3WNXbd94hQMn3or2sP/CQH/9k=', name: 'dahyak.jpg'},
-        {id: 1772929677134.0059, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…H/wANo7jWfI1DUNWK3V1N5XyoCPljXPYA+2STRWdPCw9mgP/Z', name: 'espern.jpg'},
-        {id: 1772929677135.8325, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…+MpApztT/AIEeSaK/Uv3lOKjHsj+IcyzCpmGOqV31b+7of//Z', name: 'gotfret.jpg'},
-        {id: 1772929677135.417, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…Q0vwzbraxGRECwQmeNpXVQfPIS7MWJwCACuSXLKV7Af/2Q==', name: 'hostileGroup1.jpg'},
-        {id: 1772929677135.088, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…2fD228O+G9M3MtvCxaW5lb7880h+aWVj1csZj24AABSA//2Q==', name: 'hostileGroup2.jpg'},
-        {id: 1772929677135.268, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…PAlr8NPgd8NNF8J6DZ8W+k6Dp6W0K8AZ2oBub1Y5J7migD//Z', name: 'hostileGroup3.jpg'},
-        {id: 1772929677135.9897, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…APgGz8N+FdDtfL03SrIMVTcSzMzMzuzElmYliTkk0Vi9wP/Z', name: 'hostileGroup4.jpg'},
-        {id: 1772929677135.061, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…3wrsz4egmaXVIY7q+uLqQO8jleOcDAHYAcUVzRpxUUij/2Q==', name: 'janus.jpg'},
-        {id: 1772929677135.3467, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…H0/4G8E+Gfh34cg8LeEtLjs7O3XCRxr1Pdj6k9zRXTH4QP//Z', name: 'neyam.jpg'},
-        {id: 1772929677136.4902, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…8Nfh34a+GPg6z8HeGbOOK3tYgGbaN0jY5dvUk0V6sFKMUgP/Z', name: 'pious.jpg'},
-        {id: 1772929677136.7178, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…/APsetL/9K46ww3xS9SsT9k/uWs/+POH/AK5r/Kiug5T/2Q==', name: 'taddeus.jpg'},
-        {id: 1772929677136.581, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…XSSZjedvNkaYKVDBPlBPXI4r95v7F0v8A58Yv+/Y/woA//9k=', name: 'reinAndRaus.jpg'},
-        {id: 1772929677136.85, type: 'image', content: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD…DafJZIpBuEURIkLlcFlULnBorXL8G6eHVzhzhzDEKWJfs3of//Z', name: 'ur025.jpg'}
-      ]
-
-      // Save default workspace and cards
+      // Save default workspace with empty cards array
       localStorage.setItem('shufflerWorkspaces', JSON.stringify([defaultWorkspace]))
-      localStorage.setItem(`shufflerCards-${defaultWorkspace.id}`, JSON.stringify(defaultCards))
+      localStorage.setItem(`shufflerCards-${defaultWorkspace.id}`, JSON.stringify([]))
 
       setWorkspaces([defaultWorkspace])
     } else {

@@ -116,7 +116,7 @@ function App() {
       const savedCards = localStorage.getItem(`shufflerCards-${currentWorkspace.id}`)
       if (savedCards) {
         try {
-          console.log('Loading cards for workspace:', currentWorkspace.name, JSON.parse(savedCards))
+          console.log('Loading cards for workspace:', currentWorkspace.name, savedCards)
           setCards(JSON.parse(savedCards))
         } catch (error) {
           console.error('Error loading cards:', error)
