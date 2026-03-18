@@ -18,23 +18,15 @@ import {
   DialogContentText,
   DialogActions,
 } from '@mui/material'
-// Keep WorkspacesPage.css for now - will delete after full conversion
-import './WorkspacesPage.css'
 
 function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
   const [workspaces, setWorkspaces] = useState([])
   const [newWorkspaceName, setNewWorkspaceName] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [editingName, setEditingName] = useState('')
-
-  // Apply dark mode on mount
-  useEffect(() => {
-    if (darkMode) {
-      document.body.classList.add('dark-mode')
-    } else {
-      document.body.classList.remove('dark-mode')
-    }
-  }, [darkMode])
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false)
+  const [workspaceToDelete, setWorkspaceToDelete] = useState(null)
 
   // Load workspaces from localStorage
   useEffect(() => {
@@ -69,28 +61,46 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
     localStorage.setItem(`shufflerCards-${newWorkspace.id}`, JSON.stringify([]))
   }
 
-  const deleteWorkspace = (workspaceId) => {
-    if (window.confirm('⚠️ WARNING: This will permanently delete this workspace and ALL its cards from local storage.\n\nThis action cannot be undone. Are you sure you want to continue?')) {
+  const openDeleteDialog = (workspaceId) => {
+    setWorkspaceToDelete(workspaceId)
+    setDeleteDialogOpen(true)
+  }
+
+  const closeDeleteDialog = () => {
+    setDeleteDialogOpen(false)
+    setWorkspaceToDelete(null)
+  }
+
+  const confirmDeleteWorkspace = () => {
+    if (workspaceToDelete) {
       // Remove workspace from list
-      const updatedWorkspaces = workspaces.filter(w => w.id !== workspaceId)
+      const updatedWorkspaces = workspaces.filter(w => w.id !== workspaceToDelete)
       saveWorkspaces(updatedWorkspaces)
 
       // Remove associated cards from localStorage
-      localStorage.removeItem(`shufflerCards-${workspaceId}`)
+      localStorage.removeItem(`shufflerCards-${workspaceToDelete}`)
     }
+    closeDeleteDialog()
   }
 
-  const deleteAllWorkspaces = () => {
-    if (window.confirm('⚠️ DANGER: This will permanently delete ALL workspaces and ALL their cards from local storage.\n\nThis action cannot be undone. Are you absolutely sure?')) {
-      // Remove all workspace cards
-      workspaces.forEach(workspace => {
-        localStorage.removeItem(`shufflerCards-${workspace.id}`)
-      })
+  const openDeleteAllDialog = () => {
+    setDeleteAllDialogOpen(true)
+  }
 
-      // Clear workspace list
-      localStorage.removeItem('shufflerWorkspaces')
-      setWorkspaces([])
-    }
+  const closeDeleteAllDialog = () => {
+    setDeleteAllDialogOpen(false)
+  }
+
+  const confirmDeleteAllWorkspaces = () => {
+    // Remove all workspace cards
+    workspaces.forEach(workspace => {
+      localStorage.removeItem(`shufflerCards-${workspace.id}`)
+    })
+
+    // Clear workspace list
+    localStorage.removeItem('shufflerWorkspaces')
+    setWorkspaces([])
+    closeDeleteAllDialog()
   }
 
   const handleEditClick = (workspace) => {
@@ -126,75 +136,150 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
   }
 
   return (
-    <div className="workspaces-container">
-      <header className="workspaces-header">
-        <div className="workspaces-header-content">
-          <h1>🎴 Card Shuffler Workspaces</h1>
-          <button onClick={toggleDarkMode} className="dark-mode-toggle" title="Toggle dark mode">
-            <span className="toggle-icon sun">☀️</span>
-            <span className="toggle-icon moon">🌙</span>
-          </button>
-        </div>
-        <p className="workspaces-subtitle">
+    <Container maxWidth="xl" sx={{ py: 5, minHeight: '100vh' }}>
+      {/* Header Section */}
+      <Box sx={{ textAlign: 'center', mb: 6 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, mb: 1, position: 'relative' }}>
+          <Typography variant="h3" component="h1" sx={{ color: 'white', fontWeight: 700 }}>
+            🎴 Card Shuffler Workspaces
+          </Typography>
+          <IconButton
+            onClick={toggleDarkMode}
+            title="Toggle dark mode"
+            sx={{
+              position: 'absolute',
+              right: 0,
+              bgcolor: 'background.paper',
+              border: 2,
+              borderColor: 'divider',
+              '&:hover': {
+                transform: 'scale(1.05)',
+                borderColor: 'primary.main',
+              },
+            }}
+          >
+            {darkMode ? '🌙' : '☀️'}
+          </IconButton>
+        </Box>
+        <Typography variant="h6" sx={{ color: '#e2e8f0', maxWidth: 800, mx: 'auto', fontWeight: 400 }}>
           Organize your card decks into separate workspaces. Each workspace maintains its own collection of cards in local storage.
-        </p>
-      </header>
+        </Typography>
+      </Box>
 
-      <div className="workspaces-info-card">
+      {/* Info Card & Actions */}
+      <Paper
+        elevation={2}
+        sx={{
+          p: 4,
+          mb: 4,
+          borderRadius: 2,
+          bgcolor: 'background.paper',
+        }}
+      >
         {workspaces.length === 0 ? (
-          <div className="info-message">
-            <p><strong>Getting Started:</strong> Create your first workspace below to start organizing card decks. A workspace saves your uploaded images and text cards in your browser's local storage.</p>
-            <p>Each workspace is independent, allowing you to maintain separate card collections for different games or purposes.</p>
-          </div>
+          <Alert severity="info" sx={{ mb: 0 }}>
+            <Typography variant="body1" sx={{ mb: 1 }}>
+              <strong>Getting Started:</strong> Create your first workspace below to start organizing card decks. A workspace saves your uploaded images and text cards in your browser's local storage.
+            </Typography>
+            <Typography variant="body1">
+              Each workspace is independent, allowing you to maintain separate card collections for different games or purposes.
+            </Typography>
+          </Alert>
         ) : (
-          <div className="info-message">
-            <p>📊 Found <strong>{workspaces.length}</strong> workspace(s) with <strong>{workspaces.reduce((sum, w) => sum + getWorkspaceCardCount(w.id), 0)}</strong> total cards</p>
-          </div>
+          <Alert severity="info" sx={{ mb: 0 }}>
+            <Typography variant="body1">
+              📊 Found <strong>{workspaces.length}</strong> workspace(s) with <strong>{workspaces.reduce((sum, w) => sum + getWorkspaceCardCount(w.id), 0)}</strong> total cards
+            </Typography>
+          </Alert>
         )}
 
         {workspaces.length > 0 && (
-          <div className="workspace-actions">
-            <button onClick={deleteAllWorkspaces} className="button danger-btn">
-              🗑️ Delete All Workspaces
-            </button>
-            <button onClick={loadWorkspaces} className="button secondary-btn">
-              🔄 Refresh
-            </button>
-          </div>
+          <Box sx={{ display: 'flex', gap: 2, mt: 3, flexWrap: 'wrap' }}>
+            <Button
+              variant="contained"
+              color="error"
+              onClick={openDeleteAllDialog}
+              startIcon={<span>🗑️</span>}
+            >
+              Delete All Workspaces
+            </Button>
+            <Button
+              variant="contained"
+              color="inherit"
+              onClick={loadWorkspaces}
+              startIcon={<span>🔄</span>}
+            >
+              Refresh
+            </Button>
+          </Box>
         )}
-      </div>
+      </Paper>
 
-      <div className="workspaces-grid">
+      {/* Grid Layout */}
+      <Grid container spacing={4} sx={{ mb: 6 }}>
         {/* Create New Workspace Card */}
-        <div className="workspace-card create-card">
-          <div className="create-workspace-content">
-            <div className="create-header">
-              <span className="create-icon">➕</span>
-              <h2>Create New Workspace</h2>
-            </div>
+        <Grid item xs={12} sm={6} lg={4}>
+          <Card
+            sx={{
+              height: '100%',
+              border: 3,
+              borderStyle: 'dashed',
+              borderColor: 'primary.main',
+              background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)',
+              transition: 'all 0.3s ease',
+              '&:hover': {
+                transform: 'translateY(-5px)',
+                background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%)',
+              },
+            }}
+          >
+            <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3, height: '100%', justifyContent: 'center' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'center' }}>
+                <Typography variant="h4" component="span" sx={{ color: 'primary.main' }}>
+                  ➕
+                </Typography>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 700 }}>
+                  Create New Workspace
+                </Typography>
+              </Box>
 
-            <ul className="feature-list">
-              <li>💾 Save images and text cards</li>
-              <li>🎯 Maintain separate card collections</li>
-              <li>🔀 Shuffle decks independently</li>
-              <li>📦 Store everything in local storage</li>
-            </ul>
+              <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+                <Typography component="li" sx={{ py: 1, fontSize: '0.95rem', fontWeight: 500 }}>
+                  💾 Save images and text cards
+                </Typography>
+                <Typography component="li" sx={{ py: 1, fontSize: '0.95rem', fontWeight: 500 }}>
+                  🎯 Maintain separate card collections
+                </Typography>
+                <Typography component="li" sx={{ py: 1, fontSize: '0.95rem', fontWeight: 500 }}>
+                  🔀 Shuffle decks independently
+                </Typography>
+                <Typography component="li" sx={{ py: 1, fontSize: '0.95rem', fontWeight: 500 }}>
+                  📦 Store everything in local storage
+                </Typography>
+              </Box>
 
-            <div className="create-workspace-form">
-              <input
-                type="text"
-                value={newWorkspaceName}
-                onChange={(e) => setNewWorkspaceName(e.target.value)}
-                onKeyDown={(e) => handleKeyDown(e, createWorkspace)}
-                placeholder="Enter workspace name (optional)"
-                className="workspace-name-input"
-              />
-              <button onClick={createWorkspace} className="button primary-btn">
-                Create Workspace
-              </button>
-            </div>
-          </div>
-        </div>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <TextField
+                  fullWidth
+                  value={newWorkspaceName}
+                  onChange={(e) => setNewWorkspaceName(e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(e, createWorkspace)}
+                  placeholder="Enter workspace name (optional)"
+                  variant="outlined"
+                />
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  onClick={createWorkspace}
+                  sx={{ py: 1.5 }}
+                >
+                  Create Workspace
+                </Button>
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
 
         {/* Existing Workspace Cards */}
         {workspaces.map((workspace) => {
@@ -203,85 +288,170 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
           const createdAt = new Date(workspace.createdAt)
 
           return (
-            <div key={workspace.id} className="workspace-card">
-              <div className="workspace-card-header">
-                <div className="workspace-title-section">
-                  {editingId === workspace.id ? (
-                    <div className="edit-controls">
-                      <input
-                        type="text"
-                        value={editingName}
-                        onChange={(e) => setEditingName(e.target.value)}
-                        onKeyDown={(e) => handleKeyDown(e, () => handleSaveName(workspace))}
-                        className="edit-name-input"
-                        autoFocus
-                      />
-                      <button onClick={() => handleSaveName(workspace)} className="button save-btn">
-                        ✓
-                      </button>
-                      <button onClick={handleCancelEdit} className="button cancel-btn">
-                        ✕
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <h3>{workspace.name}</h3>
-                      <div className="workspace-meta">
-                        <span className="card-count">{cardCount} cards</span>
-                      </div>
-                    </>
-                  )}
-                </div>
-                {editingId !== workspace.id && (
-                  <button
-                    onClick={() => handleEditClick(workspace)}
-                    className="button icon-btn"
-                    title="Edit workspace name"
+            <Grid item xs={12} sm={6} lg={4} key={workspace.id}>
+              <Card
+                sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    transform: 'translateY(-5px)',
+                    boxShadow: 4,
+                  },
+                }}
+              >
+                <CardContent sx={{ flexGrow: 1 }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+                    <Box sx={{ flexGrow: 1 }}>
+                      {editingId === workspace.id ? (
+                        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
+                          <TextField
+                            value={editingName}
+                            onChange={(e) => setEditingName(e.target.value)}
+                            onKeyDown={(e) => handleKeyDown(e, () => handleSaveName(workspace))}
+                            autoFocus
+                            size="small"
+                            fullWidth
+                          />
+                          <Button
+                            variant="contained"
+                            color="success"
+                            onClick={() => handleSaveName(workspace)}
+                            sx={{ minWidth: 40, px: 2 }}
+                          >
+                            ✓
+                          </Button>
+                          <Button
+                            variant="contained"
+                            color="error"
+                            onClick={handleCancelEdit}
+                            sx={{ minWidth: 40, px: 2 }}
+                          >
+                            ✕
+                          </Button>
+                        </Box>
+                      ) : (
+                        <>
+                          <Typography variant="h6" component="h3" sx={{ mb: 1, wordBreak: 'break-word' }}>
+                            {workspace.name}
+                          </Typography>
+                          <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>
+                            {cardCount} cards
+                          </Typography>
+                        </>
+                      )}
+                    </Box>
+                    {editingId !== workspace.id && (
+                      <IconButton
+                        onClick={() => handleEditClick(workspace)}
+                        title="Edit workspace name"
+                        size="small"
+                      >
+                        ✏️
+                      </IconButton>
+                    )}
+                  </Box>
+
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                        📅 Created:
+                      </Typography>
+                      <Typography variant="body2" sx={{ fontSize: '0.9rem' }}>
+                        {createdAt.toLocaleDateString()}
+                      </Typography>
+                    </Box>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                        🕒 Last Updated:
+                      </Typography>
+                      <Typography variant="body2" sx={{ fontSize: '0.9rem' }}>
+                        {lastUpdated.toLocaleDateString()} {lastUpdated.toLocaleTimeString()}
+                      </Typography>
+                    </Box>
+                  </Box>
+                </CardContent>
+
+                <CardActions sx={{ p: 2, pt: 0, gap: 2 }}>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() => onSelectWorkspace(workspace)}
+                    sx={{ flexGrow: 1 }}
                   >
-                    ✏️
-                  </button>
-                )}
-              </div>
-
-              <div className="workspace-card-body">
-                <div className="workspace-details">
-                  <div className="detail-row">
-                    <span className="detail-label">📅 Created:</span>
-                    <span className="detail-value">{createdAt.toLocaleDateString()}</span>
-                  </div>
-                  <div className="detail-row">
-                    <span className="detail-label">🕒 Last Updated:</span>
-                    <span className="detail-value">
-                      {lastUpdated.toLocaleDateString()} {lastUpdated.toLocaleTimeString()}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="workspace-card-footer">
-                <button
-                  onClick={() => onSelectWorkspace(workspace)}
-                  className="button load-btn"
-                >
-                  Load Workspace
-                </button>
-                <button
-                  onClick={() => deleteWorkspace(workspace.id)}
-                  className="button delete-btn"
-                  title="Delete workspace and all its cards"
-                >
-                  🗑️
-                </button>
-              </div>
-            </div>
+                    Load Workspace
+                  </Button>
+                  <Button
+                    variant="contained"
+                    color="error"
+                    onClick={() => openDeleteDialog(workspace.id)}
+                    title="Delete workspace and all its cards"
+                  >
+                    🗑️
+                  </Button>
+                </CardActions>
+              </Card>
+            </Grid>
           )
         })}
-      </div>
+      </Grid>
 
-      <footer className="workspaces-footer">
-        <p>💡 Tip: Each workspace stores its cards independently in your browser's local storage. Deleting a workspace will permanently remove all its cards.</p>
-      </footer>
-    </div>
+      {/* Footer */}
+      <Box sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}>
+        <Typography variant="body1">
+          💡 Tip: Each workspace stores its cards independently in your browser's local storage. Deleting a workspace will permanently remove all its cards.
+        </Typography>
+      </Box>
+
+      {/* Delete Workspace Dialog */}
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={closeDeleteDialog}
+      >
+        <DialogTitle>⚠️ Delete Workspace</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            WARNING: This will permanently delete this workspace and ALL its cards from local storage.
+          </DialogContentText>
+          <DialogContentText sx={{ mt: 2, fontWeight: 600 }}>
+            This action cannot be undone. Are you sure you want to continue?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closeDeleteDialog} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={confirmDeleteWorkspace} color="error" variant="contained">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Delete All Workspaces Dialog */}
+      <Dialog
+        open={deleteAllDialogOpen}
+        onClose={closeDeleteAllDialog}
+      >
+        <DialogTitle>⚠️ Delete All Workspaces</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            DANGER: This will permanently delete ALL workspaces and ALL their cards from local storage.
+          </DialogContentText>
+          <DialogContentText sx={{ mt: 2, fontWeight: 600 }}>
+            This action cannot be undone. Are you absolutely sure?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closeDeleteAllDialog} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={confirmDeleteAllWorkspaces} color="error" variant="contained">
+            Delete All
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Container>
   )
 }
 
