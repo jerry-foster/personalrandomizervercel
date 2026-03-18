@@ -776,8 +776,12 @@ function App() {
                                       elevation={2}
                                       sx={{
                                         p: 2,
-                                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                                        color: 'text.primary',
+                                        backgroundColor: (theme) => theme.palette.mode === 'dark'
+                                          ? 'rgba(30, 30, 30, 0.95)'
+                                          : 'rgba(255, 255, 255, 0.95)',
+                                        color: (theme) => theme.palette.mode === 'dark'
+                                          ? 'rgba(255, 255, 255, 0.95)'
+                                          : 'text.primary',
                                         borderRadius: 2,
                                         display: 'flex',
                                         alignItems: 'center',
