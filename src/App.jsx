@@ -81,9 +81,33 @@ function App() {
   const [isShuffling, setIsShuffling] = useState(false)
   const [selectedCards, setSelectedCards] = useState(new Set())
   const [shuffledOrder, setShuffledOrder] = useState([])
-  const [mode, setMode] = useState('select') // 'select' or 'draw'
+  const [mode, setMode] = useState('select') // 'select', 'draw', or 'teamPicker'
   const [drawQuantity, setDrawQuantity] = useState('')
   const [drawnCards, setDrawnCards] = useState([])
+  const [numTeams, setNumTeams] = useState('') // Number of teams input
+  const [teams, setTeams] = useState(() => {
+    // Load persisted teams from localStorage
+    if (!currentWorkspace) return []
+    const saved = localStorage.getItem(`shufflerTeams-${currentWorkspace.id}`)
+    try {
+      return saved ? JSON.parse(saved) : []
+    } catch (error) {
+      console.error('Error loading teams:', error)
+      return []
+    }
+  })
+
+  // Team color palette
+  const TEAM_COLORS = [
+    { from: '#4d5dc9', to: '#5d3a7a' },  // Purple-blue (primary)
+    { from: '#48bb78', to: '#38a169' },  // Green (success)
+    { from: '#ed8936', to: '#dd6b20' },  // Orange (warning)
+    { from: '#4299e1', to: '#3182ce' },  // Blue (info)
+    { from: '#f56565', to: '#e53e3e' },  // Red (error)
+    { from: '#9f7aea', to: '#805ad5' },  // Purple
+    { from: '#38b2ac', to: '#319795' },  // Teal
+    { from: '#ecc94b', to: '#d69e2e' },  // Yellow
+  ]
 
   // Load cards when workspace changes
   useEffect(() => {
@@ -122,6 +146,28 @@ function App() {
       localStorage.setItem('shufflerWorkspaces', JSON.stringify(updatedWorkspaces))
     }
   }, [cards, currentWorkspace])
+
+  // Load teams when workspace changes
+  useEffect(() => {
+    if (currentWorkspace) {
+      const savedTeams = localStorage.getItem(`shufflerTeams-${currentWorkspace.id}`)
+      try {
+        setTeams(savedTeams ? JSON.parse(savedTeams) : [])
+      } catch (error) {
+        console.error('Error loading teams:', error)
+        setTeams([])
+      }
+    } else {
+      setTeams([])
+    }
+  }, [currentWorkspace])
+
+  // Save teams to localStorage whenever they change
+  useEffect(() => {
+    if (currentWorkspace && teams.length > 0) {
+      localStorage.setItem(`shufflerTeams-${currentWorkspace.id}`, JSON.stringify(teams))
+    }
+  }, [teams, currentWorkspace])
 
   // Handle image upload
   const handleImageUpload = (e) => {
@@ -274,6 +320,66 @@ function App() {
     const drawn = allCardIds.slice(0, quantity)
     setDrawnCards(drawn)
     setIsShuffling(false)
+  }
+
+  // Create teams
+  const createTeams = async () => {
+    const numTeamsInt = parseInt(numTeams)
+
+    // Validation
+    if (numTeamsInt < 2) {
+      showSnackbar('Minimum 2 teams required!', 'warning')
+      return
+    }
+
+    if (selectedCards.size < numTeamsInt) {
+      showSnackbar(`You need at least ${numTeamsInt} cards selected!`, 'warning')
+      return
+    }
+
+    setIsShuffling(true)
+
+    // Convert selectedCards Set to array
+    let shuffled = Array.from(selectedCards)
+
+    // Shuffle 7 times with 200ms delay (same as existing shuffle logic)
+    for (let i = 0; i < 7; i++) {
+      for (let j = shuffled.length - 1; j > 0; j--) {
+        const k = Math.floor(Math.random() * (j + 1))
+        ;[shuffled[j], shuffled[k]] = [shuffled[k], shuffled[j]]
+      }
+      await new Promise(resolve => setTimeout(resolve, 200))
+    }
+
+    // Distribute cards round-robin to teams
+    const newTeams = []
+    for (let i = 0; i < numTeamsInt; i++) {
+      newTeams.push({
+        id: i + 1,
+        name: `Team ${i + 1}`,
+        memberIds: [],
+        color: TEAM_COLORS[i % TEAM_COLORS.length]
+      })
+    }
+
+    // Round-robin distribution: card[i] goes to team[i % numTeams]
+    shuffled.forEach((cardId, index) => {
+      const teamIndex = index % numTeamsInt
+      newTeams[teamIndex].memberIds.push(cardId)
+    })
+
+    setTeams(newTeams)
+    setIsShuffling(false)
+    showSnackbar(`${numTeamsInt} teams created successfully!`, 'success')
+  }
+
+  // Clear teams
+  const clearTeams = () => {
+    setTeams([])
+    if (currentWorkspace) {
+      localStorage.removeItem(`shufflerTeams-${currentWorkspace.id}`)
+    }
+    showSnackbar('Teams cleared', 'info')
   }
 
   // Clear all cards
@@ -441,8 +547,16 @@ function App() {
                     >
                       🎲 Switch to Draw Mode
                     </Button>
+                    <Button
+                      onClick={() => setMode('teamPicker')}
+                      variant="contained"
+                      color="success"
+                      disabled={cards.length === 0}
+                    >
+                      🏆 Team Picker Mode
+                    </Button>
                   </>
-                ) : (
+                ) : mode === 'draw' ? (
                   <>
                     <Button
                       onClick={() => setMode('select')}
@@ -452,7 +566,17 @@ function App() {
                       ← Back to Select Mode
                     </Button>
                   </>
-                )}
+                ) : mode === 'teamPicker' ? (
+                  <>
+                    <Button
+                      onClick={() => setMode('select')}
+                      variant="contained"
+                      color="secondary"
+                    >
+                      ← Back to Select Mode
+                    </Button>
+                  </>
+                ) : null}
                 <Button
                   onClick={clearAll}
                   variant="contained"
@@ -556,6 +680,140 @@ function App() {
                           </Grid>
                         )
                       })}
+                    </Grid>
+                  </Paper>
+                )}
+              </Box>
+            )}
+
+            {/* Team Picker Mode Section */}
+            {mode === 'teamPicker' && (
+              <Box sx={{ mb: 4 }}>
+                {/* Team Configuration Section */}
+                <Paper elevation={2} sx={{ p: 4, mb: 4, borderRadius: 6 }}>
+                  <Typography variant="h6" component="h3" gutterBottom>
+                    🏆 Create Random Teams
+                  </Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6 }}>
+                    Shuffle selected cards and distribute them evenly into teams. Perfect for random team assignments in games or activities.
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 2.5, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <TextField
+                      type="number"
+                      inputProps={{ min: 2, max: selectedCards.size }}
+                      value={numTeams}
+                      onChange={(e) => setNumTeams(e.target.value)}
+                      placeholder={`Number of teams (2-${selectedCards.size})`}
+                      sx={{ flex: 1, minWidth: '200px' }}
+                    />
+                    <Button
+                      onClick={createTeams}
+                      variant="contained"
+                      disabled={isShuffling || selectedCards.size < 2 || !numTeams || parseInt(numTeams) < 2}
+                    >
+                      {isShuffling ? '🔄 Creating Teams...' : '🎲 Create Teams'}
+                    </Button>
+                    {teams.length > 0 && (
+                      <Button
+                        onClick={clearTeams}
+                        variant="outlined"
+                        color="error"
+                        disabled={isShuffling}
+                      >
+                        Clear Teams
+                      </Button>
+                    )}
+                  </Box>
+                </Paper>
+
+                {/* Teams Display Section */}
+                {teams.length > 0 && (
+                  <Paper
+                    elevation={3}
+                    sx={{
+                      p: 4,
+                      borderRadius: 6,
+                      background: (theme) => theme.palette.mode === 'dark'
+                        ? 'linear-gradient(135deg, rgba(72, 187, 120, 0.15) 0%, rgba(56, 161, 105, 0.15) 100%)'
+                        : 'linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%)',
+                    }}
+                  >
+                    <Typography variant="h6" component="h3" sx={{ mb: 3, textAlign: 'center', fontWeight: 600 }}>
+                      Teams Created ({teams.length} teams, {selectedCards.size} members total)
+                    </Typography>
+                    <Grid container spacing={3}>
+                      {teams.map((team) => (
+                        <Grid item xs={12} sm={6} md={4} key={team.id}>
+                          <Card
+                            elevation={4}
+                            sx={{
+                              background: `linear-gradient(135deg, ${team.color.from} 0%, ${team.color.to} 100%)`,
+                              color: 'white',
+                              transition: 'all 0.3s ease',
+                              '&:hover': {
+                                transform: 'translateY(-3px)',
+                                boxShadow: 6
+                              }
+                            }}
+                          >
+                            <CardContent sx={{ p: 3 }}>
+                              <Typography variant="h5" component="h3" sx={{ mb: 2, fontWeight: 700, textAlign: 'center' }}>
+                                {team.name}
+                              </Typography>
+                              <Typography variant="body2" sx={{ mb: 3, textAlign: 'center', opacity: 0.9 }}>
+                                {team.memberIds.length} member{team.memberIds.length !== 1 ? 's' : ''}
+                              </Typography>
+
+                              {/* Team Members */}
+                              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                                {team.memberIds.map((cardId) => {
+                                  const card = cards.find(c => c.id === cardId)
+                                  if (!card) return null
+
+                                  return (
+                                    <Paper
+                                      key={card.id}
+                                      elevation={2}
+                                      sx={{
+                                        p: 2,
+                                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                        color: 'text.primary',
+                                        borderRadius: 2,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 1.5
+                                      }}
+                                    >
+                                      {card.type === 'image' ? (
+                                        <>
+                                          <Box
+                                            component="img"
+                                            src={card.content}
+                                            alt={card.name}
+                                            sx={{
+                                              width: 40,
+                                              height: 40,
+                                              objectFit: 'cover',
+                                              borderRadius: 1
+                                            }}
+                                          />
+                                          <Typography variant="body2" sx={{ flex: 1, fontWeight: 500 }}>
+                                            {card.name}
+                                          </Typography>
+                                        </>
+                                      ) : (
+                                        <Typography variant="body2" sx={{ flex: 1, fontWeight: 500 }}>
+                                          {card.content}
+                                        </Typography>
+                                      )}
+                                    </Paper>
+                                  )
+                                })}
+                              </Box>
+                            </CardContent>
+                          </Card>
+                        </Grid>
+                      ))}
                     </Grid>
                   </Paper>
                 )}
@@ -668,11 +926,13 @@ function App() {
               </Paper>
             )}
 
-            {mode === 'select' && cards.length > 0 && (
+            {(mode === 'select' || mode === 'teamPicker') && cards.length > 0 && (
               <Paper elevation={1} sx={{ p: 3, mb: 3, borderRadius: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2.5 }}>
                 <Typography variant="body1" color="text.secondary">
                   {selectedCards.size > 0
-                    ? 'Click cards below to add or remove from the shuffle deck above'
+                    ? mode === 'teamPicker'
+                      ? 'Click cards below to add or remove from team selection'
+                      : 'Click cards below to add or remove from the shuffle deck above'
                     : 'Click cards below to select them for shuffling'}
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 2 }}>
@@ -691,7 +951,7 @@ function App() {
               </Paper>
             )}
 
-            {mode === 'select' && (
+            {(mode === 'select' || mode === 'teamPicker') && (
               <Grid container spacing={3} sx={{ minHeight: 200 }}>
                 {cards.length === 0 ? (
                   <Grid item xs={12}>
