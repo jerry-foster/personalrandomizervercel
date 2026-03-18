@@ -22,17 +22,16 @@ const getTheme = (mode) => {
         dark: '#e53e3e',
       },
     },
-  typography: {
+    typography: {
     fontFamily: 'inherit',
     button: {
       textTransform: 'none',
       fontWeight: 600,
     },
-  },
-  shape: {
-    borderRadius: 12,
-  },
-  components: {
+    shape: {
+      borderRadius: 12,
+    },
+    components: {
     MuiButton: {
       styleOverrides: {
         root: {
