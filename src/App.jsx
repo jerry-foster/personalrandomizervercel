@@ -447,7 +447,7 @@ function App() {
           },
         }}
       />
-      <Container maxWidth={false} sx={{ py: 5, maxWidth: '1560px', px: 3 }}>
+      <Container maxWidth={false} sx={{ py: 5, maxWidth: '2000px', px: 3 }}>
         <Paper elevation={6} sx={{ borderRadius: 6, p: 5, minHeight: '80vh' }}>
         {/* Header */}
         <Box sx={{ textAlign: 'center', mb: 6, pb: 5, borderBottom: 2, borderColor: 'divider', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2.5 }}>
@@ -843,7 +843,7 @@ function App() {
                 <Typography variant="h6" component="h3" sx={{ color: 'white', mb: 3, textAlign: 'center', fontWeight: 600 }}>
                   Selected Cards to Shuffle ({selectedCards.size})
                 </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'center', alignItems: 'center', minHeight: 80 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'center', alignItems: 'center', minHeight: 110 }}>
                   {shuffledOrder.map((cardId) => {
                     const card = cards.find(c => c.id === cardId)
                     if (!card) return null
@@ -854,8 +854,8 @@ function App() {
                         elevation={2}
                         sx={{
                           position: 'relative',
-                          width: 80,
-                          height: 80,
+                          width: 100,
+                          height: 100,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -873,13 +873,13 @@ function App() {
                           onClick={() => toggleCardSelection(card.id)}
                           sx={{
                             position: 'absolute',
-                            top: 3,
-                            right: 3,
+                            top: 4,
+                            right: 4,
                             bgcolor: 'error.main',
                             color: 'white',
-                            width: 20,
-                            height: 20,
-                            fontSize: '0.75rem',
+                            width: 22,
+                            height: 22,
+                            fontSize: '0.8rem',
                             zIndex: 10,
                             '&:hover': {
                               bgcolor: 'error.dark',
@@ -891,7 +891,7 @@ function App() {
                           ✕
                         </IconButton>
 
-                        <CardContent sx={{ p: 0.5, width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <CardContent sx={{ p: 0.75, width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {card.type === 'image' ? (
                             <CardMedia
                               component="img"
@@ -908,8 +908,8 @@ function App() {
                             <Typography
                               variant="caption"
                               sx={{
-                                fontSize: '0.65rem',
-                                lineHeight: 1.1,
+                                fontSize: '0.7rem',
+                                lineHeight: 1.15,
                                 textAlign: 'center',
                                 wordBreak: 'break-word',
                                 overflow: 'hidden',
