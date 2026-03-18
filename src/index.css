@@ -46,10 +46,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-  min-height: 100vh;
-  padding: 20px;
-  transition: background 0.3s ease;
+  /* MUI CssBaseline will handle the background color via theme */
 }
 
 #root {

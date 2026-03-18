@@ -225,11 +225,15 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
               border: 3,
               borderStyle: 'dashed',
               borderColor: 'primary.main',
-              background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, rgba(77, 93, 201, 0.1) 0%, rgba(93, 58, 122, 0.1) 100%)'
+                : 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)',
               transition: 'all 0.3s ease',
               '&:hover': {
                 transform: 'translateY(-5px)',
-                background: 'linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%)',
+                background: (theme) => theme.palette.mode === 'dark'
+                  ? 'linear-gradient(135deg, rgba(77, 93, 201, 0.2) 0%, rgba(93, 58, 122, 0.2) 100%)'
+                  : 'linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%)',
               },
             }}
           >
