@@ -1,11 +1,40 @@
 import { useState, useEffect } from 'react'
+import {
+  Box,
+  Container,
+  Typography,
+  Card,
+  CardContent,
+  CardActions,
+  Button,
+  TextField,
+  Paper,
+  IconButton,
+  Grid,
+  Alert,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+} from '@mui/material'
+// Keep WorkspacesPage.css for now - will delete after full conversion
 import './WorkspacesPage.css'
 
-function WorkspacesPage({ onSelectWorkspace }) {
+function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
   const [workspaces, setWorkspaces] = useState([])
   const [newWorkspaceName, setNewWorkspaceName] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [editingName, setEditingName] = useState('')
+
+  // Apply dark mode on mount
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode')
+    } else {
+      document.body.classList.remove('dark-mode')
+    }
+  }, [darkMode])
 
   // Load workspaces from localStorage
   useEffect(() => {
@@ -99,7 +128,13 @@ function WorkspacesPage({ onSelectWorkspace }) {
   return (
     <div className="workspaces-container">
       <header className="workspaces-header">
-        <h1>🎴 Card Shuffler Workspaces</h1>
+        <div className="workspaces-header-content">
+          <h1>🎴 Card Shuffler Workspaces</h1>
+          <button onClick={toggleDarkMode} className="dark-mode-toggle" title="Toggle dark mode">
+            <span className="toggle-icon sun">☀️</span>
+            <span className="toggle-icon moon">🌙</span>
+          </button>
+        </div>
         <p className="workspaces-subtitle">
           Organize your card decks into separate workspaces. Each workspace maintains its own collection of cards in local storage.
         </p>
