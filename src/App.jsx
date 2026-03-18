@@ -996,30 +996,32 @@ function App() {
                           }
                         }}
                       >
-                        <IconButton
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            removeCard(card.id)
-                          }}
-                          sx={{
-                            position: 'absolute',
-                            top: 10,
-                            right: 10,
-                            bgcolor: 'error.main',
-                            color: 'white',
-                            width: 30,
-                            height: 30,
-                            fontSize: '1.2rem',
-                            zIndex: 10,
-                            '&:hover': {
-                              bgcolor: 'error.dark',
-                              transform: 'scale(1.1)'
-                            }
-                          }}
-                          size="small"
-                        >
-                          ✕
-                        </IconButton>
+                        <Tooltip title="Delete card permanently" arrow>
+                          <IconButton
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              removeCard(card.id)
+                            }}
+                            sx={{
+                              position: 'absolute',
+                              top: 10,
+                              right: 10,
+                              bgcolor: 'error.main',
+                              color: 'white',
+                              width: 30,
+                              height: 30,
+                              fontSize: '1.2rem',
+                              zIndex: 10,
+                              '&:hover': {
+                                bgcolor: 'error.dark',
+                                transform: 'scale(1.1)'
+                              }
+                            }}
+                            size="small"
+                          >
+                            ✕
+                          </IconButton>
+                        </Tooltip>
 
                         {selectedCards.has(card.id) && (
                           <Box
