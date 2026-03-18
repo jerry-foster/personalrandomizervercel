@@ -27,7 +27,7 @@ const getTheme = (mode) => {
       },
     },
     typography: {
-      fontFamily: 'inherit',
+      fontFamily: '"Product Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif',
       button: {
         textTransform: 'none',
         fontWeight: 600,
