@@ -1,24 +1,27 @@
 import { createTheme } from '@mui/material/styles';
 
-const getTheme = (mode) => createTheme({
-  palette: {
-    mode,
-    primary: {
-      main: '#667eea',
-      light: '#8b9eff',
-      dark: '#5568d3',
+const getTheme = (mode) => {
+  const isDark = mode === 'dark';
+
+  return createTheme({
+    palette: {
+      mode,
+      primary: {
+        main: isDark ? '#4d5dc9' : '#667eea',
+        light: isDark ? '#667eea' : '#8b9eff',
+        dark: isDark ? '#3a4aa8' : '#5568d3',
+      },
+      secondary: {
+        main: isDark ? '#5d3a7a' : '#764ba2',
+        light: isDark ? '#764ba2' : '#9b6ec9',
+        dark: isDark ? '#4a2e61' : '#5d3a7a',
+      },
+      error: {
+        main: '#f56565',
+        light: '#fc8181',
+        dark: '#e53e3e',
+      },
     },
-    secondary: {
-      main: '#764ba2',
-      light: '#9b6ec9',
-      dark: '#5d3a7a',
-    },
-    error: {
-      main: '#f56565',
-      light: '#fc8181',
-      dark: '#e53e3e',
-    },
-  },
   typography: {
     fontFamily: 'inherit',
     button: {
@@ -40,17 +43,25 @@ const getTheme = (mode) => createTheme({
           boxShadow: 'none',
           transition: 'all 0.3s ease',
           '&:hover': {
-            boxShadow: '0 5px 15px rgba(102, 126, 234, 0.4)',
+            boxShadow: isDark
+              ? '0 5px 15px rgba(77, 93, 201, 0.3)'
+              : '0 5px 15px rgba(102, 126, 234, 0.4)',
             transform: 'translateY(-2px)',
           },
         },
         contained: {
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          background: isDark
+            ? 'linear-gradient(135deg, #4d5dc9 0%, #5d3a7a 100%)'
+            : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
           '&:hover': {
-            background: 'linear-gradient(135deg, #5568d3 0%, #5d3a7a 100%)',
+            background: isDark
+              ? 'linear-gradient(135deg, #3a4aa8 0%, #4a2e61 100%)'
+              : 'linear-gradient(135deg, #5568d3 0%, #5d3a7a 100%)',
           },
           '&.Mui-disabled': {
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background: isDark
+              ? 'linear-gradient(135deg, #4d5dc9 0%, #5d3a7a 100%)'
+              : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
             opacity: 0.5,
           },
         },
@@ -109,7 +120,7 @@ const getTheme = (mode) => createTheme({
           '& .MuiOutlinedInput-root': {
             borderRadius: 10,
             '&.Mui-focused fieldset': {
-              borderColor: '#667eea',
+              borderColor: isDark ? '#4d5dc9' : '#667eea',
               borderWidth: 2,
             },
           },
@@ -123,7 +134,7 @@ const getTheme = (mode) => createTheme({
         },
       },
     },
-  },
-});
+  });
+};
 
 export default getTheme;

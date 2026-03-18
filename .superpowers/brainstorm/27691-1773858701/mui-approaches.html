@@ -1,0 +1,154 @@
+<h2>MUI Conversion Approaches</h2>
+<p class="subtitle">Here are three different ways we could convert your Card Shuffler to Material-UI. Each preserves functionality while offering a different visual direction.</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="purple-gradient" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Purple Gradient Personality</h3>
+      <p>Use MUI components but keep your signature purple aesthetic</p>
+
+      <div class="mockup" style="margin-top: 20px;">
+        <div class="mockup-header">Preview: Purple + MUI</div>
+        <div class="mockup-body" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 12px;">
+          <div style="background: rgba(255, 255, 255, 0.95); border-radius: 16px; padding: 20px; margin-bottom: 15px;">
+            <div style="font-size: 1.2rem; font-weight: 600; color: #333; margin-bottom: 10px;">🎴 Card Shuffler</div>
+            <div style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Workspace: My Deck</div>
+            <button style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; padding: 10px 24px; font-weight: 600; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);">🔀 Shuffle Selected (5) 7x</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            <div style="background: white; border-radius: 12px; aspect-ratio: 3/4; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 1</div>
+            <div style="background: white; border-radius: 12px; aspect-ratio: 3/4; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 2</div>
+            <div style="background: white; border-radius: 12px; aspect-ratio: 3/4; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pros-cons" style="margin-top: 20px;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Maintains your unique brand identity</li>
+            <li>Familiar look for existing users</li>
+            <li>MUI components improve accessibility</li>
+            <li>Better responsive behavior</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Requires custom theme configuration</li>
+            <li>More work to override MUI defaults</li>
+            <li>Gradient buttons need extra styling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="full-material" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Full Material Design</h3>
+      <p>Embrace MUI's default aesthetic with Material Design 3 principles</p>
+
+      <div class="mockup" style="margin-top: 20px;">
+        <div class="mockup-header">Preview: Material Design 3</div>
+        <div class="mockup-body" style="background: #f5f5f5; padding: 20px; border-radius: 12px;">
+          <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+            <div style="font-size: 1.2rem; font-weight: 500; color: #1976d2; margin-bottom: 10px;">🎴 Card Shuffler</div>
+            <div style="font-size: 0.9rem; color: #616161; margin-bottom: 15px;">Workspace: My Deck</div>
+            <button style="background: #1976d2; color: white; border: none; border-radius: 4px; padding: 10px 24px; font-weight: 500; box-shadow: 0 2px 4px rgba(0,0,0,0.2); text-transform: uppercase; font-size: 0.875rem;">Shuffle Selected (5) 7x</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+            <div style="background: white; border-radius: 8px; aspect-ratio: 3/4; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #757575;">Card 1</div>
+            <div style="background: white; border-radius: 8px; aspect-ratio: 3/4; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #757575;">Card 2</div>
+            <div style="background: white; border-radius: 8px; aspect-ratio: 3/4; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #757575;">Card 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pros-cons" style="margin-top: 20px;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Instantly recognizable design language</li>
+            <li>Minimal custom styling needed</li>
+            <li>Best accessibility out of the box</li>
+            <li>Professional, polished feel</li>
+            <li>Easiest to maintain long-term</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Loses unique purple personality</li>
+            <li>Looks like many other apps</li>
+            <li>Less visually distinctive</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Hybrid Approach</h3>
+      <p>MUI components with selective purple accents and custom theming</p>
+
+      <div class="mockup" style="margin-top: 20px;">
+        <div class="mockup-header">Preview: Best of Both</div>
+        <div class="mockup-body" style="background: linear-gradient(135deg, #f8f9ff 0%, #fff5ff 100%); padding: 20px; border-radius: 12px;">
+          <div style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #667eea;">
+            <div style="font-size: 1.2rem; font-weight: 500; color: #333; margin-bottom: 10px;">🎴 Card Shuffler</div>
+            <div style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Workspace: My Deck</div>
+            <button style="background: #667eea; color: white; border: none; border-radius: 8px; padding: 10px 24px; font-weight: 500; box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);">🔀 Shuffle Selected (5) 7x</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+            <div style="background: white; border-radius: 10px; aspect-ratio: 3/4; box-shadow: 0 1px 4px rgba(0,0,0,0.1); border: 1px solid #eee; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 1</div>
+            <div style="background: white; border-radius: 10px; aspect-ratio: 3/4; box-shadow: 0 1px 4px rgba(0,0,0,0.1); border: 1px solid #eee; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 2</div>
+            <div style="background: white; border-radius: 10px; aspect-ratio: 3/4; box-shadow: 0 1px 4px rgba(0,0,0,0.1); border: 1px solid #eee; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #666;">Card 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pros-cons" style="margin-top: 20px;">
+        <div class="pros">
+          <h4>Pros</h4>
+          <ul>
+            <li>Balances personality with polish</li>
+            <li>Purple accents where it matters most</li>
+            <li>MUI structure with custom feel</li>
+            <li>Flexible - can adjust balance over time</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Cons</h4>
+          <ul>
+            <li>Requires careful design decisions</li>
+            <li>More custom theme work than B</li>
+            <li>Risk of looking inconsistent if not done well</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 40px; padding: 20px; background: rgba(102, 126, 234, 0.05); border-radius: 12px; border-left: 4px solid #667eea;">
+  <h3 style="margin-top: 0;">Technical Considerations</h3>
+  <p>All three approaches would give you:</p>
+  <ul>
+    <li><strong>Better component consistency</strong> - Cards, Buttons, Inputs all from MUI</li>
+    <li><strong>Improved accessibility</strong> - ARIA labels, keyboard navigation, focus management</li>
+    <li><strong>Responsive behavior</strong> - Grid system and breakpoints</li>
+    <li><strong>Dark mode support</strong> - MUI's built-in theme switching (we'd keep your current dark mode preference)</li>
+    <li><strong>Icons</strong> - Material Icons instead of emojis (or keep emojis if you prefer)</li>
+  </ul>
+
+  <p style="margin-bottom: 0;"><strong>Implementation effort:</strong> A (medium) | B (easiest) | C (medium-high)</p>
+</div>

@@ -547,8 +547,12 @@ function App() {
                   p: 4,
                   my: 5,
                   borderRadius: 6,
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                  boxShadow: '0 8px 20px rgba(102, 126, 234, 0.3)'
+                  background: (theme) => theme.palette.mode === 'dark'
+                    ? 'linear-gradient(135deg, #4d5dc9 0%, #5d3a7a 100%)'
+                    : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  boxShadow: (theme) => theme.palette.mode === 'dark'
+                    ? '0 8px 20px rgba(77, 93, 201, 0.2)'
+                    : '0 8px 20px rgba(102, 126, 234, 0.3)'
                 }}
               >
                 <Typography variant="h6" component="h3" sx={{ color: 'white', mb: 3, textAlign: 'center', fontWeight: 600 }}>
