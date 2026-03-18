@@ -19,6 +19,24 @@ import {
   DialogActions,
 } from '@mui/material'
 
+// Import default character images
+import amallynImg from './images/amallyn.jpg'
+import aradiaImg from './images/aradia.jpg'
+import daedalosusImg from './images/daedalosus.jpg'
+import dahyakImg from './images/dahyak.jpg'
+import espernImg from './images/espern.jpg'
+import gotfretImg from './images/gotfret.jpg'
+import hostileGroup1Img from './images/hostileGroup1.jpg'
+import hostileGroup2Img from './images/hostileGroup2.jpg'
+import hostileGroup3Img from './images/hostileGroup3.jpg'
+import hostileGroup4Img from './images/hostileGroup4.jpg'
+import janusImg from './images/janus.jpg'
+import neyamImg from './images/neyam.jpg'
+import piousImg from './images/pious.jpg'
+import taddeusImg from './images/taddeus.jpg'
+import reinAndRausImg from './images/reinAndRaus.jpg'
+import ur025Img from './images/ur025.jpg'
+
 function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
   const [workspaces, setWorkspaces] = useState([])
   const [newWorkspaceName, setNewWorkspaceName] = useState('')
@@ -43,12 +61,32 @@ function WorkspacesPage({ onSelectWorkspace, darkMode, toggleDarkMode }) {
         name: 'Blackstone Fortress',
         createdAt: new Date().toISOString(),
         lastUpdated: new Date().toISOString(),
-        cardCount: 0
+        cardCount: 16
       }
 
-      // Save default workspace with empty cards array
+      // Create default cards from imported images
+      const defaultCards = [
+        { id: `card-${Date.now()}-1`, type: 'image', content: amallynImg, name: 'amallyn.jpg' },
+        { id: `card-${Date.now()}-2`, type: 'image', content: aradiaImg, name: 'aradia.jpg' },
+        { id: `card-${Date.now()}-3`, type: 'image', content: daedalosusImg, name: 'daedalosus.jpg' },
+        { id: `card-${Date.now()}-4`, type: 'image', content: dahyakImg, name: 'dahyak.jpg' },
+        { id: `card-${Date.now()}-5`, type: 'image', content: espernImg, name: 'espern.jpg' },
+        { id: `card-${Date.now()}-6`, type: 'image', content: gotfretImg, name: 'gotfret.jpg' },
+        { id: `card-${Date.now()}-7`, type: 'image', content: hostileGroup1Img, name: 'hostileGroup1.jpg' },
+        { id: `card-${Date.now()}-8`, type: 'image', content: hostileGroup2Img, name: 'hostileGroup2.jpg' },
+        { id: `card-${Date.now()}-9`, type: 'image', content: hostileGroup3Img, name: 'hostileGroup3.jpg' },
+        { id: `card-${Date.now()}-10`, type: 'image', content: hostileGroup4Img, name: 'hostileGroup4.jpg' },
+        { id: `card-${Date.now()}-11`, type: 'image', content: janusImg, name: 'janus.jpg' },
+        { id: `card-${Date.now()}-12`, type: 'image', content: neyamImg, name: 'neyam.jpg' },
+        { id: `card-${Date.now()}-13`, type: 'image', content: piousImg, name: 'pious.jpg' },
+        { id: `card-${Date.now()}-14`, type: 'image', content: taddeusImg, name: 'taddeus.jpg' },
+        { id: `card-${Date.now()}-15`, type: 'image', content: reinAndRausImg, name: 'reinAndRaus.jpg' },
+        { id: `card-${Date.now()}-16`, type: 'image', content: ur025Img, name: 'ur025.jpg' },
+      ]
+
+      // Save default workspace with character cards
       localStorage.setItem('shufflerWorkspaces', JSON.stringify([defaultWorkspace]))
-      localStorage.setItem(`shufflerCards-${defaultWorkspace.id}`, JSON.stringify([]))
+      localStorage.setItem(`shufflerCards-${defaultWorkspace.id}`, JSON.stringify(defaultCards))
 
       setWorkspaces([defaultWorkspace])
     } else {
