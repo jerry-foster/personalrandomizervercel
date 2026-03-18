@@ -21,6 +21,7 @@ import {
   ThemeProvider,
   CssBaseline,
   GlobalStyles,
+  Tooltip,
 } from '@mui/material'
 import WorkspacesPage from './WorkspacesPage'
 import getTheme from './theme'
@@ -869,27 +870,29 @@ function App() {
                           }
                         }}
                       >
-                        <IconButton
-                          onClick={() => toggleCardSelection(card.id)}
-                          sx={{
-                            position: 'absolute',
-                            top: 4,
-                            right: 4,
-                            bgcolor: 'error.main',
-                            color: 'white',
-                            width: 22,
-                            height: 22,
-                            fontSize: '0.8rem',
-                            zIndex: 10,
-                            '&:hover': {
-                              bgcolor: 'error.dark',
-                              transform: 'scale(1.1)'
-                            }
-                          }}
-                          size="small"
-                        >
-                          ✕
-                        </IconButton>
+                        <Tooltip title={selectedCards.has(card.id) ? "Deselect card" : "Select card"} arrow>
+                          <IconButton
+                            onClick={() => toggleCardSelection(card.id)}
+                            sx={{
+                              position: 'absolute',
+                              top: 4,
+                              right: 4,
+                              bgcolor: 'error.main',
+                              color: 'white',
+                              width: 22,
+                              height: 22,
+                              fontSize: '0.8rem',
+                              zIndex: 10,
+                              '&:hover': {
+                                bgcolor: 'error.dark',
+                                transform: 'scale(1.1)'
+                              }
+                            }}
+                            size="small"
+                          >
+                            ✕
+                          </IconButton>
+                        </Tooltip>
 
                         <CardContent sx={{ p: 0.75, width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {card.type === 'image' ? (
