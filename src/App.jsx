@@ -741,7 +741,7 @@ function App() {
                     <Typography variant="h6" component="h3" sx={{ mb: 3, textAlign: 'center', fontWeight: 600 }}>
                       Teams Created ({teams.length} teams, {selectedCards.size} members total)
                     </Typography>
-                    <Grid container spacing={3}>
+                    <Grid container spacing={3} justifyContent="center">
                       {teams.map((team) => (
                         <Grid item xs={12} sm={6} md={4} key={team.id}>
                           <Card
