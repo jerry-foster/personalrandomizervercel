@@ -20,6 +20,7 @@ import {
   DialogActions,
   ThemeProvider,
   CssBaseline,
+  GlobalStyles,
 } from '@mui/material'
 import WorkspacesPage from './WorkspacesPage'
 import getTheme from './theme'
@@ -310,6 +311,17 @@ function App() {
     return (
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <GlobalStyles
+          styles={{
+            body: {
+              background: darkMode
+                ? 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)'
+                : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              minHeight: '100vh',
+              transition: 'background 0.3s ease',
+            },
+          }}
+        />
         <WorkspacesPage onSelectWorkspace={handleSelectWorkspace} darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
       </ThemeProvider>
     )
@@ -318,6 +330,17 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <GlobalStyles
+        styles={{
+          body: {
+            background: darkMode
+              ? 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)'
+              : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            minHeight: '100vh',
+            transition: 'background 0.3s ease',
+          },
+        }}
+      />
       <Container maxWidth="lg" sx={{ py: 5 }}>
         <Paper elevation={6} sx={{ borderRadius: 6, p: 5, minHeight: '80vh' }}>
         {/* Header */}
