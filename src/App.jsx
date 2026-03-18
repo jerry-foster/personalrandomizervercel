@@ -447,7 +447,7 @@ function App() {
           },
         }}
       />
-      <Container maxWidth="xl" sx={{ py: 5 }}>
+      <Container maxWidth={false} sx={{ py: 5, maxWidth: '1560px', px: 3 }}>
         <Paper elevation={6} sx={{ borderRadius: 6, p: 5, minHeight: '80vh' }}>
         {/* Header */}
         <Box sx={{ textAlign: 'center', mb: 6, pb: 5, borderBottom: 2, borderColor: 'divider', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2.5 }}>
